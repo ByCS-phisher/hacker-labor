@@ -422,12 +422,11 @@ const pw = $("#i1"), kkErr = $(".kk-err");
 const zeigeFehler = text => { kkErr.textContent = text; kkErr.hidden = false; };
 // Tipps: Die Uhr startet mit der ersten Maus- oder Tastaturbewegung (die Seite ist oft schon vor der Stunde offen).
 //   30 s ohne Versuch: Anstoß | 5 Fehlversuche oder 1 min: Tipp 1 | 4 weitere oder 30 s: Tipp 2
-//   2 min nach dem ersten Versuch: Tipp 3 | danach 4 weitere oder 30 s: Tipp 4
+//   danach keine weiteren Tipps
 const ANSTOSS = "Probier einfach mal ein Passwort aus!";
 const TIPPS = ["Tipp: Lena war nicht sehr einfallsreich, als sie sich ihr Passwort ausgedacht hat.",
-               "Tipp: Hacker probieren zuerst die beliebtesten Passwörter aus. Lena hat eines davon genommen.",
-               "Noch ein Tipp: Lena hat ein Passwort genommen, das bereits auf der Anmeldeseite steht.",
-               "Letzter Tipp: Es fängt mit „pass“ an."];
+               "Tipp: Hacker probieren zuerst die beliebtesten Passwörter aus. Lena hat eines davon genommen."
+];
 let tippStart = 0, ersterVersuch = 0, stufe = 0, stufeSeit = 0, fehlBeiStufe = 0, fehl = 0, angestossen = false;
 function neueStufe(s, jetzt){ stufe = s; stufeSeit = jetzt; fehlBeiStufe = fehl; b1.say(TIPPS[s - 1], "hint"); }
 function tippPruefen(){
@@ -438,10 +437,6 @@ function tippPruefen(){
     if (fehl >= 5 || jetzt - tippStart >= 60000) neueStufe(1, jetzt);
   } else if (stufe === 1){
     if (fehl - fehlBeiStufe >= 4 || jetzt - stufeSeit >= 30000) neueStufe(2, jetzt);
-  } else if (stufe === 2){
-    if (ersterVersuch && jetzt - ersterVersuch >= 120000) neueStufe(3, jetzt);
-  } else if (stufe === 3){
-    if (fehl - fehlBeiStufe >= 4 || jetzt - stufeSeit >= 30000) neueStufe(4, jetzt);
   }
 }
 const b1 = makeBay("b1", {
